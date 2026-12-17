@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language Recognition Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Language Quiz</h1>
+    <nav>
+      <button data-view="select" class="tab active">Choose languages</button>
+      <button data-view="quiz" class="tab">Quiz</button>
+      <button data-view="stats" class="tab">Stats</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ SELECT ============ -->
+    <section id="view-select" class="view active">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Filter by language, family, script or country…">
+        <label class="toggle"><input type="checkbox" id="sv-only"> Street View countries only</label>
+        <button id="sel-visible">Select shown</button>
+        <button id="sel-none">Clear</button>
+        <span id="sel-count" class="muted"></span>
+        <button id="start" class="primary">Start quiz →</button>
+      </div>
+      <p class="muted small">📷 = official or regional in a country with Google Street View coverage.
+        When “Street View countries only” is on, other languages are hidden and left out of the quiz.</p>
+      <div id="families"></div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="view-quiz" class="view">
+      <div class="quizbar">
+        <div class="seg" id="mode-seg">
+          <button data-mode="language">Guess the language</button>
+          <button data-mode="country">Guess the country</button>
+        </div>
+        <span id="score">0 / 0</span>
+        <span id="streak" class="muted"></span>
+        <label class="toggle" title="Wrong answers come from the same branch/family/script when possible">
+          <input type="checkbox" id="similar"> Similar distractors</label>
+        <label class="toggle" id="showname-wrap" title="Easier: tells you the language, so you only need to know where it is used">
+          <input type="checkbox" id="showname"> Show language name</label>
+        <span id="pool-info" class="muted small"></span>
+      </div>
+      <div id="quiz-empty" class="card hidden"><span id="empty-msg">Pick at least two languages</span> on the <a href="#" data-goto="select">Choose languages</a> tab.</div>
+      <div id="quiz-card" class="card hidden">
+        <div id="prompt" class="prompt"></div>
+        <blockquote id="sample" dir="auto"></blockquote>
+        <div id="options"></div>
+        <div id="feedback" class="hidden"></div>
+        <div class="row-end">
+          <span class="muted small">Keys: 1–4 to answer · Enter for next</span>
+          <button id="next" class="primary hidden">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section id="view-stats" class="view">
+      <div class="toolbar">
+        <h2>Your stats</h2>
+        <div class="seg" id="stats-seg">
+          <button data-mode="language">Guess the language</button>
+          <button data-mode="country">Guess the country</button>
+        </div>
+        <button id="reset-stats" class="danger">Reset stats</button>
+      </div>
+      <div class="stats-grid">
+        <div>
+          <h3>By language <span class="muted small">(weakest first)</span></h3>
+          <table id="stats-table"><thead><tr><th>Language</th><th>Seen</th><th>Accuracy</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div>
+          <h3>Most confused</h3>
+          <table id="confusion-table"><thead><tr><th>Shown</th><th id="conf-head">You guessed</th><th>×</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted small">Text samples: Universal Declaration of Human Rights translations (via the NLTK udhr2 corpus) and sentences from <a href="https://tatoeba.org">Tatoeba</a> (CC BY 2.0 FR).</footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
